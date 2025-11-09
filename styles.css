@@ -1,64 +1,94 @@
-* {
-  box-sizing: border-box;
+/* Google font import */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #111;
+  font-family: 'Poppins', sans-serif;
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
-  margin: 0;
-  height: 100vh;
   display: flex;
-  justify-content: center;
   align-items: center;
-  background-color: #222;
-  overflow: hidden;
+  justify-content: center;
+  padding: 24px;
 }
 
+/* Container holds panels in a row */
 .container {
   display: flex;
-  width: 90vw;
+  width: min(1200px, 95vw);
+  height: 70vh;
+  gap: 12px; /* use gap instead of margins on panels */
+  align-items: stretch;
 }
 
+/* Panel base */
 .panel {
+  position: relative;
+  flex: 1; /* default (shrinked) */
+  border-radius: 16px;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  height: 80vh;
-  border-radius: 50px;
-  color: white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.45);
   cursor: pointer;
-  flex: 0.5;
-  margin: 10px;
-  position: relative;
-  transition: flex 0.7s ease-in;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  transition:
+    flex 700ms cubic-bezier(.2,.9,.2,1),
+    transform 300ms ease,
+    box-shadow 300ms ease;
+  overflow: hidden;
 }
 
-.panel .img-text {
-  font-size: 24px;
-  opacity: 0;
-  transition: opacity 0.5s ease-in;
-  margin-bottom: 20px;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+/* Slight lift on hover for non-active */
+.panel:not(.active):hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.55);
 }
 
+/* Active (expanded) panel */
 .panel.active {
-  flex: 5;
+  flex: 5; /* expanded */
 }
 
+/* Text inside panel */
+.img-text {
+  margin: 24px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.4rem;
+  text-shadow: 0 4px 14px rgba(0,0,0,0.6);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 350ms ease, transform 350ms ease;
+  pointer-events: none;
+}
+
+/* Reveal text on active only */
 .panel.active .img-text {
   opacity: 1;
+  transform: translateY(0);
 }
 
-/* Responsive */
+/* Small screens: stack panels vertically and limit number shown */
 @media (max-width: 700px) {
   .container {
-    width: 100vw;
+    flex-direction: column;
+    height: auto;
+    gap: 10px;
+    width: 95vw;
   }
-  .panel:nth-of-type(4),
-  .panel:nth-of-type(5) {
-    display: none;
+  .panel {
+    height: 220px;
+    border-radius: 12px;
+  }
+  .panel.active {
+    height: 320px;
   }
 }
-
